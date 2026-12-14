@@ -79,7 +79,10 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
 .ticket.done .after{display:block;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 .after b{display:block;font:400 22px/1.1 "Dela Gothic One",sans-serif;margin-bottom:6px}
 .after p{margin:0}
-.after .maks{font-weight:700;font-size:19px;margin-bottom:8px}
+.maks{display:none;margin-top:20px;background:var(--ink);color:var(--paper);border-radius:6px;padding:12px 18px;font-weight:700;font-size:18px;transform:rotate(-.8deg);box-shadow:4px 4px 0 var(--red)}
+.maks b{font:400 22px/1 "Dela Gothic One",sans-serif;color:var(--mint)}
+.ticket.done .maks{display:block;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.ticket.done .after{animation-delay:.15s;animation-fill-mode:backwards}
 @keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
 </style>
 <div class="stage">
@@ -110,9 +113,9 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
         <button class="btn ghost" id="all" type="button">Skrap alt på en gang</button>
         <button class="btn ghost" id="hide" type="button">Glem det du så</button>
       </div>
+      <div class="maks">Makspris er <b>500 kroner</b>. Happy shopping!</div>
       <div class="after">
         <b>Og husk!</b>
-        <p class="maks">Makspris er 500 kroner. Happy shopping!</p>
         <p>Ta med 2–5 innpakkede små (eller store) gaver til årets pakkelek. Her er det ikke noe tak på pris, men du vet hvordan pakkeleken blir.</p>
       </div>
     </div>
