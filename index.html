@@ -79,6 +79,7 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
 .ticket.done .after{display:block;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 .after b{display:block;font:400 22px/1.1 "Dela Gothic One",sans-serif;margin-bottom:6px}
 .after p{margin:0}
+.after .maks{font-weight:700;font-size:19px;margin-bottom:8px}
 @keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
 </style>
 <div class="stage">
@@ -111,7 +112,8 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
       </div>
       <div class="after">
         <b>Og husk!</b>
-        <p>Ta med 2-5 innpakkede små (eller store) gaver til årets pakkelek. Her er det ikke noe tak på pris, men du vet hvordan pakkeleken blir.</p>
+        <p class="maks">Makspris er 500 kroner. Happy shopping!</p>
+        <p>Ta med 2–5 innpakkede små (eller store) gaver til årets pakkelek. Her er det ikke noe tak på pris, men du vet hvordan pakkeleken blir.</p>
       </div>
     </div>
   </section>
@@ -133,7 +135,7 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
 
 <script>
 {
-const B=["6mPWCXdtaGMoNcPczUKY8+H+wPa//LrUXs4zaQzIRQ21BbJayAgmyTT3CUCzgDR1","vPNXe3D9lQ5VpD/zr6gL7/SyxWF7R9gziW25tUbrof8vUpa4Qlcl/Zr4bqYiZEeH","fBVA2zdivA3z2gS/8dxmDnKXhtbEvid8mprzPpofwGUKqAxQtYmQGCTpqmUv3qRu","X5b07kcW2elCSv38b2e53CwsCO1V1gtfVoqmnd1m8v2Xlr/aQnrnld2NEm3CI+cq","4mJCzBRmBRnrj8yFYzGmO10wlEtS9cTMUMQWofRnYwewwHxhXZdRwYc4zzzj4ab4","WpffqseT2u3QbGFECgtuvgbqE6fxta41XMwBJZm+JgYguOdSqajLnaR24Y8ZMoBW","TgpWBm9QC2BJR2e5e/jCP7ZuBcD6iNxpv6WBL7Wd4L3J398uaRQJ1UoyDa+MYiNh","KeWk/3uxPgm/bBI+87VPrkJeL7md7mZ694rZg674StQkOxaaSKE9P7zsOA1oBKV0"];
+const B=["fBVA2zdivA3z2hej+8U0QC6XhtbEvid8mprzPpofwGUKqAxQtYmQGCTpqmUv3qRu","KeWk/3uxPgm/bAMu5r5UrFIbc7md7mZ694rZg674StQkOxaaSKE9P7zsOA1oBKV0","TgpWBm9QC3FCW2zwWvHVJuImQJz6iNxpv6WBL7Wd4L3J398uaRQJ1UoyDa+MYiNh","4mJCzBRmBRnrj9+OZDDnBERi0R8asJjMUMQWofRnYwewwHxhXZdRwYc4zzzj4ab4","WpffqseT2u3QbGFECgtuvgXlF7r6rfI1XMwBJZm+JgYguOdSqajLnaR24Y8ZMoBW","6mPWCXdtaGMoNdTR1l/Kt73+wPa//LrUXs4zaQzIRQ21BbJayAgmyTT3CUCzgDR1","vPNXe3D9lQ5Vsz7sqrsd7/SyxWF7R9gziW25tUbrof8vUpa4Qlcl/Zr4bqYiZEeH","X5b07kcW2elCSv38bGi9wSc0VO1V1gtfVoqmnd1m8v2Xlr/aQnrnld2NEm3CI+cq"];
 const $=id=>document.getElementById(id);
 $("antall").textContent=["Null","Én","To","Tre","Fire","Fem","Seks","Sju","Åtte","Ni","Ti","Elleve","Tolv"][B.length]||B.length;
 const t=$("t"),f=$("f"),c=$("c"),e=$("e"),cv=$("cv");
@@ -168,9 +170,9 @@ async function go(code){
   paint();
 }
 
-let ctx,down=false,done=false,moves=0;
+let ctx,down=false,done=false,moves=0,timer=null;
 function paint(){
-  done=false;cv.classList.remove("gone");t.classList.remove("done");
+  done=false;moves=0;clearTimeout(timer);timer=null;cv.classList.remove("gone");t.classList.remove("done");
   const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
   cv.width=w*d;cv.height=h*d;ctx=cv.getContext("2d");ctx.scale(d,d);
   ctx.globalCompositeOperation="source-over";
@@ -188,19 +190,21 @@ function scr(ev){
   const[x,y]=pos(ev);
   ctx.globalCompositeOperation="destination-out";ctx.lineWidth=38;ctx.lineCap="round";
   ctx.beginPath();ctx.moveTo(...(last||[x,y]));ctx.lineTo(x,y);ctx.stroke();last=[x,y];
-  if(++moves%12===0)check();
+  if(!timer)timer=setTimeout(reveal,5000);
+  if(++moves%8===0)check();
 }
 function check(){
   const d=ctx.getImageData(0,0,cv.width,cv.height).data;let clear=0,n=0;
   for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)clear++}
-  if(clear/n>.5)reveal();
+  if(clear/n>.3)reveal();
 }
-function reveal(){done=true;cv.classList.add("gone");t.classList.add("done")}
+function reveal(){if(done)return;done=true;clearTimeout(timer);cv.classList.add("gone");t.classList.add("done");setTimeout(()=>t.querySelector(".after").scrollIntoView({behavior:"smooth",block:"nearest"}),350)}
 cv.addEventListener("pointerdown",ev=>{down=true;last=null;cv.setPointerCapture(ev.pointerId);scr(ev)});
 cv.addEventListener("pointermove",scr);
-addEventListener("pointerup",()=>{down=false;last=null});
+addEventListener("pointerup",()=>{if(down&&ctx&&!done)check();down=false;last=null});
+addEventListener("pointercancel",()=>{down=false;last=null});
 $("all").addEventListener("click",reveal);
-$("hide").addEventListener("click",()=>{t.classList.remove("open","done");c.value="";$("nr").textContent="0000";$("r").textContent="";try{history.replaceState(null,"",location.pathname+location.search)}catch(_){};c.focus()});
+$("hide").addEventListener("click",()=>{clearTimeout(timer);timer=null;t.classList.remove("open","done");c.value="";$("nr").textContent="0000";$("r").textContent="";try{history.replaceState(null,"",location.pathname+location.search)}catch(_){};c.focus()});
 f.addEventListener("submit",ev=>{ev.preventDefault();go(c.value)});
 function fromHash(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(_){h=location.hash.slice(1)}if(h){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}c.value=h;go(h)}}
 addEventListener("hashchange",fromHash);
