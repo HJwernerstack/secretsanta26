@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moelvnissens siste oppdrag</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="claude:search" content="En hjemmelaget Secret Santa-trekning for julaften. Hver deltaker skriver inn sin personlige kode og skraper fram navnet på den de skal gi gave til, på en lapp som ser ut som en stemplet billett fra et lite trekningskontor. Siden viser også reglene: makspris 500 kroner, og en påminnelse om pakkeleken etter at man har skrapet fram navnet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#d7263d,#7d0f22);--paper:light-dark(#fffaf0,#f6efe0);--ink:#1b1414;--mint:#38d9a9;--stamp:#2b4bd8;--onred:#fff4ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}body{margin:0;background:var(--red);color:var(--onred);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+header h1{font-size:clamp(34px,9.4vw,68px);max-width:14ch}
+header p{margin:0;max-width:30ch;font-size:15px;opacity:.9}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 9px;border-radius:3px;transform:rotate(-2deg);font-weight:700;font-size:14px;margin-bottom:10px}
+</style>
+<div class="wrap">
+<header>
+  <div>
+    <span class="tag">Trekningskontoret, avd. Runkebua</span>
+    <h1>Moelvnissens siste oppdrag</h1>
+  </div>
+  <p>Årets Secret Santa. Åtte navn, én lapp hver. Ingen vet hvem som har hvem, ikke engang Jacob.</p>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.ticket{position:relative;background:var(--paper);color:var(--ink);padding:30px 26px 26px;border-radius:6px;transform:rotate(-1.2deg);box-shadow:0 2px 0 #0002,10px 12px 0 #0000002e}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px -2px,var(--red) 7px,transparent 7.5px) 0 0/16px 12px repeat-x}
+.ticket::before{top:0}
+.ticket::after{bottom:0;transform:scaleY(-1)}
+.no{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding-right:84px;font-size:13px;border-bottom:2px dashed #1b141455;padding-bottom:10px;margin-bottom:18px}
+.ticket h2{font-size:clamp(26px,4.4vw,36px);margin-bottom:8px}
+.ticket p{margin:0 0 14px}
+form{display:flex;flex-wrap:wrap;gap:10px}
+form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:48px;text-transform:lowercase}
+.btn{min-height:48px;padding:10px 20px;border:2.5px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--mint)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mint)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.err{min-height:1.4em;color:#b0122a;font-weight:700;font-size:15px;margin-top:10px}
+.hint{font-size:14px;opacity:.7}
+.stamp{position:absolute;right:-14px;top:-30px;width:104px;height:104px;background:var(--paper);border:3px solid var(--stamp);color:var(--stamp);border-radius:50%;display:grid;place-items:center;text-align:center;font:400 10px/1.15 "Dela Gothic One",sans-serif;transform:rotate(14deg);opacity:.92;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.5px var(--stamp);pointer-events:none}
+@media(max-width:560px){.ticket{padding:28px 18px 24px;transform:rotate(-.8deg)}.stamp{width:90px;height:90px;font-size:8px;top:-26px;right:-4px}.no{padding-right:62px}form .btn,.row .btn{flex:1 1 100%}.scratch{height:124px}}
+.reveal{display:none}
+.ticket.open .ask{display:none}
+.ticket.open .reveal{display:block}
+.scratch{position:relative;margin:14px 0 16px;height:132px;border-radius:6px;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.scratch .big{font-size:clamp(28px,8vw,52px);color:var(--red);text-align:center;padding:0 12px;overflow-wrap:anywhere}
+:root[data-theme=dark] .scratch .big{color:#d7263d}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.scratch canvas.gone{opacity:0;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.after{display:none;margin-top:20px;background:var(--mint);color:var(--ink);border-radius:6px;padding:16px 18px;transform:rotate(.8deg)}
+.ticket.done .after{display:block;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.after b{display:block;font:400 22px/1.1 "Dela Gothic One",sans-serif;margin-bottom:6px}
+.after p{margin:0}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+</style>
+<div class="stage">
+  <section class="ticket" id="t" aria-live="polite">
+    <div class="no"><span>Lapp nr. <b id="nr">0000</b></span><span>Gyldig til 24.12.2026</span></div>
+    <div class="stamp">TRUKKET<br>&amp;<br>FORSEGLET</div>
+
+    <div class="ask">
+      <h2>Hvem er du gavegiver for?</h2>
+      <p>Skriv inn koden du fikk fra Jacob. Den ser omtrent ut som <i style="white-space:nowrap">sukkertopp-lykt-1234</i>.</p>
+      <form id="f" autocomplete="off">
+        <label for="c" class="hint" style="flex-basis:100%">Din hemmelige kode</label>
+        <input id="c" name="c" spellcheck="false" autocapitalize="none" placeholder="ord-ord-tall">
+        <button class="btn" type="submit">Trekk lappen</button>
+      </form>
+      <div class="err" id="e"></div>
+    </div>
+
+    <div class="reveal">
+      <h2>Hei, <span id="g"></span>.</h2>
+      <p>Du skal kjøpe gave til ...</p>
+      <div class="scratch">
+        <span class="big" id="r"></span>
+        <canvas id="cv" aria-label="Skrapefelt. Skrap med fingeren eller musa, eller bruk knappen under."></canvas>
+      </div>
+      <p class="hint">Skrap med fingeren. Ikke vis skjermen til noen. Spesielt ikke til Augern.</p>
+      <div class="row">
+        <button class="btn ghost" id="all" type="button">Skrap alt på en gang</button>
+        <button class="btn ghost" id="hide" type="button">Glem det du så</button>
+      </div>
+      <div class="after">
+        <b>Og husk!</b>
+        <p>Ta med 2-5 innpakkede små (eller store) gaver til årets pakkelek. Her er det ikke noe tak på pris, men du vet hvordan pakkeleken blir.</p>
+      </div>
+    </div>
+  </section>
+
+<style>
+.price{padding-top:6px}
+.price .big{font-size:clamp(72px,19vw,128px);color:var(--paper);letter-spacing:-.02em}
+.price .lead{font-size:19px;font-weight:700;margin:8px 0 0;max-width:24ch}
+.small{font-size:15px;opacity:.9;margin-top:22px;border-top:2px dashed #fff6;padding-top:14px;max-width:46ch}
+</style>
+  <section class="price">
+    <div class="big">500,-</div>
+    <p class="lead">Makspris for Moelvnissen.</p>
+    <p class="small">Ellers er det gavefri jul. Vi voksne holder oss til én gave hver, og de av oss med et ukontrollerbart gavegivningsbehov får nesten bare gjøre som de vil (du vet hvem du er). Unntaket er Petra. Hun bryr seg mest om gavepapiret, men hun er stor nok nå til at vi bør, og skal, begynne å innlemme henne i kapitalismen. Det virker dessuten som tanter, onkler og besteforeldre synes det er stas å få gjøre akkurat det.</p>
+  </section>
+</div>
+
+</div>
+
+<script>
+{
+const B=["ESA3uQPYpvG5E/I2oqEw2x+xId4SXoyRoSfuoT/ZPYfxd5/NBOw6aQWEKPNov687","V14PD5rjddwqtrHXLTDAIg3AVZ3a/xOTvf7s6g8TYIgprSGLnMoTDtZIs9fVTTXg","b6lkeLo8riG2aQ9jRd1xPsz6Vz4lnnIw9gRmrqNn2TMGS2dWFEoCFWCZE7jJ6u+a","UyQBWgQRIbqcJBgg3Tblyi+u76ml343qjspxMlDriuX72B6ILByUwIWQS4Q836Os","qVc+vg6dl6bOVzz1nFfU3J9Np4VtVHQiMwYrQOKS9fziyJCSotvxY6jS6VDva/3m","DEJiDtLVwx9B9xOMwDskBZSyV99XBmhARwI1xWA7FMEs3xU2lSD6Rk5LAyq85vom","0jxDuzqTIXDSe0lfAE6AuU+fFKIMeqaah1+NLq5f4vSae4FUKlzzdBQD88AoPvlO","dlwju1+9W0P4rp1IYvl/6Jwhtg8dFsitG9oGTeZ65e2vRoU1vkOzigHAVeKeN4dr"];
+const $=id=>document.getElementById(id);
+const t=$("t"),f=$("f"),c=$("c"),e=$("e"),cv=$("cv");
+const enc=new TextEncoder(),dec=new TextDecoder();
+
+async function sha(s){return new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s)))}
+async function key(code){const k=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("moelvnissen-2026"),iterations:250000},k,256))}
+async function ks(K,n){let out=[],i=0;while(out.length<n){const s=enc.encode(":"+i),m=new Uint8Array(K.length+s.length);m.set(K);m.set(s,K.length);out.push(...new Uint8Array(await crypto.subtle.digest("SHA-256",m)));i++}return out.slice(0,n)}
+async function open(code){
+  code=code.trim().toLowerCase().replace(/^#/,"").replace(/\s+/g,"-");
+  const K=await key(code);
+  for(const b of B){
+    const ct=Uint8Array.from(atob(b),x=>x.charCodeAt(0));
+    const k=await ks(K,ct.length);
+    const pt=dec.decode(ct.map((x,i)=>x^k[i]));
+    if(pt.startsWith("OK|")){const[,g,r]=pt.split("|");return{g:g.trim(),r:r.trim(),code}}
+  }
+  return null;
+}
+async function nr(code){const h=await sha("nr"+code);return String((h[0]<<8|h[1])%9000+1000)}
+
+async function go(code){
+  e.textContent="";
+  if(!code.trim()){e.textContent="Du må skrive inn en kode først.";return}
+  if(!(window.crypto&&crypto.subtle)){e.textContent="Nettleseren din mangler kryptering. Prøv en annen.";return}
+  e.textContent="Nissen leter i arkivet ...";
+  const res=await open(code);e.textContent="";
+  if(!res){e.textContent="Den koden kjenner ikke nissen. Sjekk stavingen.";return}
+  $("g").textContent=res.g;$("r").textContent=res.r;$("nr").textContent=await nr(res.code);
+  t.classList.add("open");
+  paint();
+}
+
+let ctx,down=false,done=false,moves=0;
+function paint(){
+  done=false;cv.classList.remove("gone");t.classList.remove("done");
+  const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=w*d;cv.height=h*d;ctx=cv.getContext("2d");ctx.scale(d,d);
+  ctx.globalCompositeOperation="source-over";
+  const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#b9b9c2");g.addColorStop(.5,"#e4e4ea");g.addColorStop(1,"#a6a6b0");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#8a8a96";
+  for(let i=0;i<w*h/60;i++)ctx.fillRect(Math.random()*w,Math.random()*h,1,1);
+  ctx.font='20px "Dela Gothic One",sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#6c6c78";
+  for(let y=20;y<h;y+=36)for(let x=(y/36%2)*60;x<w+80;x+=130)ctx.fillText("SKRAP ✶",x,y);
+}
+function pos(ev){const r=cv.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]}
+let last=null;
+function scr(ev){
+  if(!down||done)return;
+  const[x,y]=pos(ev);
+  ctx.globalCompositeOperation="destination-out";ctx.lineWidth=38;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(...(last||[x,y]));ctx.lineTo(x,y);ctx.stroke();last=[x,y];
+  if(++moves%12===0)check();
+}
+function check(){
+  const d=ctx.getImageData(0,0,cv.width,cv.height).data;let clear=0,n=0;
+  for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)clear++}
+  if(clear/n>.5)reveal();
+}
+function reveal(){done=true;cv.classList.add("gone");t.classList.add("done")}
+cv.addEventListener("pointerdown",ev=>{down=true;last=null;cv.setPointerCapture(ev.pointerId);scr(ev)});
+cv.addEventListener("pointermove",scr);
+addEventListener("pointerup",()=>{down=false;last=null});
+$("all").addEventListener("click",reveal);
+$("hide").addEventListener("click",()=>{t.classList.remove("open","done");c.value="";$("nr").textContent="0000";$("r").textContent="";try{history.replaceState(null,"",location.pathname+location.search)}catch(_){};c.focus()});
+f.addEventListener("submit",ev=>{ev.preventDefault();go(c.value)});
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(h){c.value=h;go(h)}}
+addEventListener("hashchange",fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
