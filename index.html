@@ -6,6 +6,15 @@
 <title>Moelvnissens siste oppdrag</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="Årets Secret Santa. Skriv inn koden din og skrap fram hvem du skal gi gave til.">
+<meta property="og:title" content="Moelvnissens siste oppdrag">
+<meta property="og:description" content="Årets Secret Santa. Skriv inn koden din og skrap fram hvem du skal gi gave til.">
+<meta property="og:image" content="https://hjwernerstack.github.io/secretsanta26/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d7263d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="En hjemmelaget Secret Santa-trekning for julaften. Hver deltaker skriver inn sin personlige kode og skraper fram navnet på den de skal gi gave til, på en lapp som ser ut som en stemplet billett fra et lite trekningskontor. Siden viser også reglene: makspris 500 kroner, og en påminnelse om pakkeleken etter at man har skrapet fram navnet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,7 +44,7 @@ header p{margin:0;max-width:30ch;font-size:15px;opacity:.9}
     <span class="tag">Trekningskontoret, avd. Runkebua</span>
     <h1>Moelvnissens siste oppdrag</h1>
   </div>
-  <p>Årets Secret Santa. Åtte navn, én lapp hver. Ingen vet hvem som har hvem, ikke engang Jacob.</p>
+  <p>Årets Secret Santa. <span id="antall">Åtte</span> navn, én lapp hver. Ingen vet hvem som har hvem, ikke engang Jacob.</p>
 </header>
 
 <style>
@@ -79,10 +88,10 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
 
     <div class="ask">
       <h2>Hvem er du gavegiver for?</h2>
-      <p>Skriv inn koden du fikk fra Jacob. Den ser omtrent ut som <i style="white-space:nowrap">sukkertopp-lykt-1234</i>.</p>
+      <p>Skriv inn koden du fikk fra Jacob. Den ser omtrent ut som <i style="white-space:nowrap">kransekake-sytepave-1234</i>.</p>
       <form id="f" autocomplete="off">
         <label for="c" class="hint" style="flex-basis:100%">Din hemmelige kode</label>
-        <input id="c" name="c" spellcheck="false" autocapitalize="none" placeholder="ord-ord-tall">
+        <input id="c" name="c" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" enterkeyhint="go" placeholder="ord-ord-tall">
         <button class="btn" type="submit">Trekk lappen</button>
       </form>
       <div class="err" id="e"></div>
@@ -124,16 +133,18 @@ form input{flex:1 1 200px;font-size:18px;padding:12px 14px;border:2.5px solid va
 
 <script>
 {
-const B=["ESA3uQPYpvG5E/I2oqEw2x+xId4SXoyRoSfuoT/ZPYfxd5/NBOw6aQWEKPNov687","V14PD5rjddwqtrHXLTDAIg3AVZ3a/xOTvf7s6g8TYIgprSGLnMoTDtZIs9fVTTXg","b6lkeLo8riG2aQ9jRd1xPsz6Vz4lnnIw9gRmrqNn2TMGS2dWFEoCFWCZE7jJ6u+a","UyQBWgQRIbqcJBgg3Tblyi+u76ml343qjspxMlDriuX72B6ILByUwIWQS4Q836Os","qVc+vg6dl6bOVzz1nFfU3J9Np4VtVHQiMwYrQOKS9fziyJCSotvxY6jS6VDva/3m","DEJiDtLVwx9B9xOMwDskBZSyV99XBmhARwI1xWA7FMEs3xU2lSD6Rk5LAyq85vom","0jxDuzqTIXDSe0lfAE6AuU+fFKIMeqaah1+NLq5f4vSae4FUKlzzdBQD88AoPvlO","dlwju1+9W0P4rp1IYvl/6Jwhtg8dFsitG9oGTeZ65e2vRoU1vkOzigHAVeKeN4dr"];
+const B=["6mPWCXdtaGMoNcPczUKY8+H+wPa//LrUXs4zaQzIRQ21BbJayAgmyTT3CUCzgDR1","vPNXe3D9lQ5VpD/zr6gL7/SyxWF7R9gziW25tUbrof8vUpa4Qlcl/Zr4bqYiZEeH","fBVA2zdivA3z2gS/8dxmDnKXhtbEvid8mprzPpofwGUKqAxQtYmQGCTpqmUv3qRu","X5b07kcW2elCSv38b2e53CwsCO1V1gtfVoqmnd1m8v2Xlr/aQnrnld2NEm3CI+cq","4mJCzBRmBRnrj8yFYzGmO10wlEtS9cTMUMQWofRnYwewwHxhXZdRwYc4zzzj4ab4","WpffqseT2u3QbGFECgtuvgbqE6fxta41XMwBJZm+JgYguOdSqajLnaR24Y8ZMoBW","TgpWBm9QC2BJR2e5e/jCP7ZuBcD6iNxpv6WBL7Wd4L3J398uaRQJ1UoyDa+MYiNh","KeWk/3uxPgm/bBI+87VPrkJeL7md7mZ694rZg674StQkOxaaSKE9P7zsOA1oBKV0"];
 const $=id=>document.getElementById(id);
+$("antall").textContent=["Null","Én","To","Tre","Fire","Fem","Seks","Sju","Åtte","Ni","Ti","Elleve","Tolv"][B.length]||B.length;
 const t=$("t"),f=$("f"),c=$("c"),e=$("e"),cv=$("cv");
 const enc=new TextEncoder(),dec=new TextDecoder();
 
 async function sha(s){return new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(s)))}
 async function key(code){const k=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("moelvnissen-2026"),iterations:250000},k,256))}
 async function ks(K,n){let out=[],i=0;while(out.length<n){const s=enc.encode(":"+i),m=new Uint8Array(K.length+s.length);m.set(K);m.set(s,K.length);out.push(...new Uint8Array(await crypto.subtle.digest("SHA-256",m)));i++}return out.slice(0,n)}
+function canon(s){return s.trim().toLowerCase().replace(/^#/,"").replace(/æ/g,"ae").replace(/ø/g,"o").replace(/å/g,"a").replace(/[\s_–—]+/g,"-")}
 async function open(code){
-  code=code.trim().toLowerCase().replace(/^#/,"").replace(/\s+/g,"-");
+  code=canon(code);
   const K=await key(code);
   for(const b of B){
     const ct=Uint8Array.from(atob(b),x=>x.charCodeAt(0));
@@ -191,7 +202,7 @@ addEventListener("pointerup",()=>{down=false;last=null});
 $("all").addEventListener("click",reveal);
 $("hide").addEventListener("click",()=>{t.classList.remove("open","done");c.value="";$("nr").textContent="0000";$("r").textContent="";try{history.replaceState(null,"",location.pathname+location.search)}catch(_){};c.focus()});
 f.addEventListener("submit",ev=>{ev.preventDefault();go(c.value)});
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(h){c.value=h;go(h)}}
+function fromHash(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(_){h=location.hash.slice(1)}if(h){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}c.value=h;go(h)}}
 addEventListener("hashchange",fromHash);
 fromHash();
 }
